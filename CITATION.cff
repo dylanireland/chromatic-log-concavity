@@ -6,6 +6,8 @@ authors:
   - family-names: Ireland
     given-names: Dylan
 version: 1.0.0
+date-released: 2026-12-24
+url: "https://hexagonmath.org/2612.07342"
 license: MIT
 abstract: >-
   Welsh and Brenti conjectured that the number P(k) of proper colorings of a graph with k colors satisfies
