@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "Welsh's log-concavity inequality for chromatic polynomials fails for bipartite and for planar graphs"
+type: software
+authors:
+  - family-names: Ireland
+    given-names: Dylan
+version: 1.0.0
+license: MIT
+abstract: >-
+  Welsh and Brenti conjectured that the number P(k) of proper colorings of a graph with k colors satisfies
+  P(k)^2 >= P(k-1)P(k+1). Seymour disproved this in 1997 for k = 6. The paper in this repository shows that
+  the inequality can fail at every k >= 3 for graphs of chromatic number at most 3, among them a planar graph
+  with 63 vertices for k = 4 and a bipartite graph with 880 vertices for k = 3, and answers two questions of
+  Brenti, Royle and Wagner from 1994. Two programs check the finite computations. Not peer reviewed. The
+  programs are under the MIT License. The paper, the text and the data are under the Creative Commons
+  Attribution 4.0 International License (CC BY 4.0).
+keywords:
+  - chromatic polynomial
+  - log-concavity
+  - graph coloring
+  - planar graph
+  - bipartite graph
+  - counterexample

@@ -1,0 +1,584 @@
+% Welsh's log-concavity inequality for chromatic polynomials fails for bipartite and for planar graphs. Dylan Ireland, December 2026.
+% One file: the figure is TikZ and the references are at the end. Compile with pdflatex, two runs.
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{tikz}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{question}{Question}
+
+\newcommand{\file}[1]{\texttt{#1}}
+
+\title[Welsh's log-concavity inequality]{Welsh's log-concavity inequality for chromatic polynomials fails for bipartite and for planar graphs}
+\author{Dylan Ireland}
+\date{December 2026}
+\subjclass[2020]{05C31, 05C15, 05C10, 05A20, 05C80}
+\keywords{chromatic polynomial, log-concavity, sigma-polynomial, planar graph, bipartite graph, counterexample}
+
+\begin{document}
+
+\begin{abstract}
+Welsh and Brenti conjectured that the number $P(k)$ of proper colorings of a graph with $k$ colors satisfies
+$P(k)^2\ge P(k-1)P(k+1)$ for all $k$. Seymour disproved this in 1997 with dense graphs of chromatic number $3$ and
+$k=6$. Fadnavis obtained failures at arbitrarily large $k$, for graphs whose chromatic number grows with $k$. We show that
+the inequality can fail at every integer $k\ge3$, already for graphs of chromatic number at most $3$. For $k\le2$
+it always holds. For $k=3$ there is a bipartite graph with $880$ vertices and maximum degree at most $4$. Its
+existence follows from a lower bound of Csikv\'ari and Lin for $P(4)$ and from the mean of $P(3)$ over a class of random
+graphs, which we compute exactly. For $k=4$ a triangulated cylinder with $63$ vertices, a planar graph of maximum degree
+$6$, is an example. That large pieces of the triangular lattice should be examples can be read off known growth rates. For
+$k\ge5$ we give a short proof for Seymour's construction with two different class sizes. So no multiple of the chromatic
+number is a bound from which on the inequality always holds, as Fadnavis expected. It also follows that the numbers of
+partitions of the vertex set into $j$ independent sets need not be log-concave in $j$, even for planar graphs of maximum
+degree $6$ and for bipartite graphs of maximum degree $4$. This gives negative answers to two questions of Brenti, Royle
+and Wagner from 1994, on the maximum degree and on the genus of graphs whose sigma-polynomials have zeros that are not
+real. The first of these answers can also be derived from Seymour's theorem. Their question on the density was answered by
+Zhao, Liu and Li in 2003.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+For a finite simple graph $G$ let $P_G(q)$ be the number of proper colorings of $G$ with $q$ colors, that is, the value of the
+chromatic polynomial at $q$, and let $\chi(G)$ be the chromatic number. Welsh in the early 1970s and, independently, Brenti
+\cite{Brenti92} conjectured that
+\begin{equation}\label{eq:lc}
+P_G(k)^2\ \ge\ P_G(k-1)\,P_G(k+1)
+\end{equation}
+for every graph $G$ and every positive integer $k$ (see \cite[Conjecture 1.1]{Fad} and \cite[Conjecture 1]{ZD}).
+Seymour \cite{Seymour} disproved this in 1997: for $k=6$ the inequality fails for certain graphs with $6n$ vertices, if $n$
+is large. These graphs are dense and have chromatic number $3$. In the other direction, \eqref{eq:lc} holds for all
+$k\ge C\Delta(G)+1$, where $\Delta(G)$ is the maximum degree and $C<10$ is a constant \cite[Theorem 1.3]{Fad}, and for all
+$k\ge|V(G)|-1$ \cite[Theorem 1]{ZD}. (That the coefficients of the chromatic polynomial are log-concave, which Huh
+\cite{Huh} proved, is a different statement.)
+
+For $k\le2$ the inequality is true for a trivial reason: $P_G(k-1)=0$, unless $k=2$ and $G$ has no edges, and then
+$P_G(q)=q^{|V(G)|}$. We show that it can fail for every larger $k$, and that three colors are enough for the graphs.
+
+For large $k$ failures were known. Fadnavis \cite[Section 3]{Fad} joined Seymour's graphs with complete graphs and obtained failures of
+\eqref{eq:lc} at arbitrarily large $k$. With a fixed complete graph on $k-6$ vertices and large graphs of Seymour the same
+construction gives a failure at every $k\ge6$, because the join multiplies the quotient $P(k-1)P(k+1)/P(k)^2$ only by a factor larger than $\frac67$. But the chromatic number of these
+graphs is $k-3$. New here are the values $k=3$, $4$ and $5$, and for every $k$ a chromatic number of at most $3$.
+
+\begin{theorem}\label{thm:main}
+For every integer $k\ge3$ there is a graph $G$ with $\chi(G)\le3$ and
+\begin{equation}\label{eq:fail}
+P_G(k)^2\ <\ P_G(k-1)\,P_G(k+1).
+\end{equation}
+More precisely:
+\begin{enumerate}
+\item[\textup{(a)}] For $k=3$ there is such a graph that is bipartite, with $880$ vertices and maximum degree at most $4$.
+\item[\textup{(b)}] For $k=4$ the triangulated cylinder $T_7$ of Section~\textup{\ref{sec:planar}} is such a graph. It is planar and
+has $63$ vertices and maximum degree $6$.
+\item[\textup{(c)}] For every $k\ge5$ infinitely many of the graphs $S(a,b)$ of Section~\textup{\ref{sec:sun}} are such graphs. They
+have chromatic number $3$.
+\end{enumerate}
+\end{theorem}
+
+Parts (a) and (b) rest on finite computations with exact integers and fractions (Section~\ref{sec:computations}), and part (c)
+has a proof without computation. Part (a) is an existence proof. We do not know an explicit bipartite graph with \eqref{eq:fail}. Part (b) is only a short
+step away from known results on the triangular lattice (Section~\ref{sec:planar}), and the graphs in part (c) are Seymour's
+graphs with two class sizes instead of one.
+
+\subsection*{Bounds in terms of the chromatic number}
+Fadnavis \cite[Section 4]{Fad} notes that \eqref{eq:lc} might hold for all $k>C\chi(G)$ with a constant $C$, expects that this is
+not true, and asks for graphs of bounded chromatic number for which \eqref{eq:lc} fails for bigger and bigger $k$. By
+Theorem~\ref{thm:main}(c) there are such graphs with chromatic number $3$, so there is no such $C$. Zhang and Dong
+\cite[Problem 7]{ZD} ask for which graphs \eqref{eq:lc} holds for every $k$ from $\chi(G)+1$ to $|V(G)|-2$. By (a) and (b) the class of
+these graphs does not contain all bipartite graphs, nor all planar graphs. In both cases \eqref{eq:lc} already fails at $k=\chi(G)+1$, the
+first value of $k$ for which it is not trivial.
+
+All our statements are about integers $k$. For real arguments, the subject of \cite[Problem 6]{ZD}, much smaller examples are known. The cycle
+with six vertices, which is planar and bipartite, violates the inequality at $9/4$ \cite{Lumina}. Eriksson \cite{Eriksson} treats cycles,
+complete bipartite graphs and other classes.
+
+\subsection*{Partitions into independent sets}
+Let $a_j(G)$ be the number of partitions of $V(G)$ into $j$ nonempty independent sets. (Section~\ref{sec:copies} compares $a_j(G)$ with $P_G(j)$.) Then
+$P_G(q)=\sum_j a_j(G)\,q(q-1)\cdots(q-j+1)$, and $\sigma(G,x)=\sum_j a_j(G)\,x^j$ is the \emph{$\sigma$-polynomial} of $G$. Brenti, Royle and
+Wagner \cite{BRW} call $G$ \emph{$\sigma$-unreal} if $\sigma(G,x)$ has a zero that is not real. Such graphs are rare
+among small graphs: of the connected graphs with at most $9$ vertices only $44$ are $\sigma$-unreal, two with $8$ and $42$ with $9$ vertices
+\cite[Table 1]{BRW}. From their data it seemed that a low edge density implies that all zeros are real, and they asked the
+following \cite[Questions 6.2, 6.3 and 6.4]{BRW}.
+\begin{itemize}
+\item[6.2.] Is there a constant $c>0$ such that for all large $n$ every $\sigma$-unreal graph with $n$ vertices has edge density
+greater than $c$?
+\item[6.3.] Are there for every $D$ only finitely many $\sigma$-unreal graphs with maximum degree $D$?
+\item[6.4.] Are there for every surface $M$ only finitely many $\sigma$-unreal graphs that can be embedded in $M$?
+\end{itemize}
+
+\begin{corollary}\label{cor:brw}
+The answer to Questions 6.3 and 6.4 is no. There are infinitely many planar $\sigma$-unreal graphs with maximum degree $6$, and for every
+$D\ge4$ there are infinitely many bipartite $\sigma$-unreal graphs with maximum degree $D$. For these graphs the sequence
+$a_1(G),a_2(G),\dots$ is not log-concave.
+\end{corollary}
+
+The planar graphs can be chosen connected (Proposition~\ref{prop:chain}), so both answers are also no for connected graphs.
+
+Question 6.2 was answered by Zhao, Liu and Li \cite{ZLL} in 2003, and this answer is also no. The $\sigma$-polynomial of a join is the product of the two
+$\sigma$-polynomials. So the join of one $\sigma$-unreal graph with an independent set of $m$ vertices is $\sigma$-unreal, and its density tends to
+$0$ as $m$ grows (see \cite[Section 3.5]{Zhao}). These graphs do not settle 6.3 or 6.4: their maximum degree is at least $m$, and they contain the
+complete bipartite graph $K_{3,m}$, which can be embedded in a given surface only for finitely many $m$.
+
+For 6.3 an answer was within reach since 1997. Take $t$ disjoint copies of a fixed graph $G$ with $P_G(6)^2<P_G(5)P_G(7)$,
+which exists by Seymour's theorem, and let $t$ grow. The maximum degree stays the same, the density tends to $0$, and by
+Lemma~\ref{lem:copies} below, with $H=G$, these graphs are $\sigma$-unreal for all large $t$. What Corollary~\ref{cor:brw} adds is the answer to 6.4 and
+the small maximum degree.
+
+Brenti asked whether the sequence $a_1(G),a_2(G),\dots$ is log-concave for every graph $G$ (see the end of \cite{BE}) and later stated this as a
+conjecture \cite[Conjecture 3.11]{Brenti94}, which we quote from \cite{MN}. By the argument with disjoint copies Seymour's theorem already implies that it is false.
+According to the review of \cite{Seymour} in zbMATH, his theorem says that the quotient $P(6)^2/(P(5)P(7))$ can be arbitrarily small, and it disproves several
+other conjectures of Brenti as well. So we regard this consequence as his. What we add is that planar graphs of maximum degree $6$ and bipartite graphs of maximum
+degree $4$ are counterexamples too. The graph $T_8$ in Section~\ref{sec:planar} is a planar one with $72$ vertices. M\o ller and Nord \cite[Question 2.44]{MN} asked the same
+question for simplicial complexes. There Newton \cite{Newton} and Schubr \cite{Schubr} found counterexamples in every dimension at least $2$, and
+Newton also for the values of the corresponding chromatic polynomials. Their constructions do not cover graphs.
+
+\section{From colorings to partitions}\label{sec:copies}
+
+Let $F$ be a graph and $j\ge1$. The number $j!\,a_j(F)$ counts the colorings of $F$ with $j$ colors in which every color occurs. There
+are $P_F(j-1)$ colorings that avoid a given color, so
+\begin{equation}\label{eq:surj}
+P_F(j)-j\,P_F(j-1)\ \le\ j!\,a_j(F)\ \le\ P_F(j).
+\end{equation}
+
+\begin{lemma}\label{lem:copies}
+Let $G$ satisfy \eqref{eq:fail} for some $k$, and let $H$ be a graph with $\chi(H)\le k-1$. For all sufficiently large $t$ the disjoint
+union $F$ of $H$ and $t$ copies of $G$ satisfies $a_k(F)^2<a_{k-1}(F)\,a_{k+1}(F)$, and $\sigma(F,x)$ has a zero that is not real.
+\end{lemma}
+
+\begin{proof}
+By \eqref{eq:fail} we have $P_G(k-1)>0$, and hence $P_G(j)>0$ for every $j\ge k-1$. Moreover $P_G(j-1)<P_G(j)$ for these $j$: if there is a
+coloring with $j-1$ colors, then we can give one vertex the $j$-th color instead. Since $P_F(j)=P_G(j)^tP_H(j)$, the quotient $P_F(j-1)/P_F(j)$
+tends to $0$ as $t\to\infty$, for every $j\ge k-1$, and by \eqref{eq:surj} the quotient $j!\,a_j(F)/P_F(j)$ tends to $1$. So for all large $t$
+\begin{gather*}
+\frac{a_{k-1}(F)\,a_{k+1}(F)}{a_k(F)^2}\ \ge\ c\,\Bigl(\frac{P_G(k-1)P_G(k+1)}{P_G(k)^2}\Bigr)^{t}\quad\text{with}\\
+c=\frac{k}{2(k+1)}\cdot\frac{P_H(k-1)P_H(k+1)}{P_H(k)^2}>0,
+\end{gather*}
+and by \eqref{eq:fail} the right side of the first line tends to infinity. If a polynomial with nonnegative coefficients has only real zeros, then its
+coefficients form a log-concave sequence, by Newton's inequalities. So $\sigma(F,x)$ has a zero that is not real.
+\end{proof}
+
+\section{Planar graphs}\label{sec:planar}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=0.95]
+  \begin{scope}
+    \foreach \x in {0,1,2} {
+      \foreach \y in {0,1,2,3,4,5,6,7,8} {
+        \draw ({40*\y+20*\x}:{0.9+0.6*\x}) -- ({40*\y+40+20*\x}:{0.9+0.6*\x});
+      }
+    }
+    \foreach \x in {0,1} {
+      \foreach \y in {0,1,2,3,4,5,6,7,8} {
+        \draw ({40*\y+20*\x}:{0.9+0.6*\x}) -- ({40*\y+20*\x+20}:{1.5+0.6*\x});
+        \draw ({40*\y+20*\x}:{0.9+0.6*\x}) -- ({40*\y+20*\x-20}:{1.5+0.6*\x});
+      }
+    }
+    \foreach \x in {0,1,2} {
+      \foreach \y in {0,1,2,3,4,5,6,7,8} {
+        \fill ({40*\y+20*\x}:{0.9+0.6*\x}) circle (1.6pt);
+      }
+    }
+  \end{scope}
+  \begin{scope}[xshift=6.6cm]
+    \node[circle,draw,inner sep=1.5pt] (b1) at (90:1) {$B_1$};
+    \node[circle,draw,inner sep=1.5pt] (b2) at (210:1) {$B_2$};
+    \node[circle,draw,inner sep=1.5pt] (b3) at (330:1) {$B_3$};
+    \node[circle,draw,inner sep=1.5pt] (a1) at (270:2) {$A_1$};
+    \node[circle,draw,inner sep=1.5pt] (a2) at (30:2) {$A_2$};
+    \node[circle,draw,inner sep=1.5pt] (a3) at (150:2) {$A_3$};
+    \draw (b1)--(b2)--(b3)--(b1) (a1)--(b2) (a1)--(b3) (a2)--(b1) (a2)--(b3) (a3)--(b1) (a3)--(b2);
+  \end{scope}
+\end{tikzpicture}
+\caption{Left: the planar graph $T_3$. Right: the $3$-sun. In the graph $S(a,b)$ of Section~\ref{sec:sun} every $A_i$ stands for $a$
+vertices and every $B_i$ for $b$ vertices without edges between them, and a line stands for all edges between two of these sets.}
+\label{fig:graphs}
+\end{figure}
+
+For $R\ge2$ let $T_R$ be the graph with the vertices $(r,c)$, where $r\in\{0,\dots,R-1\}$ and $c\in\mathbb Z/9\mathbb Z$, in which $(r,c)$ is
+adjacent to $(r,c+1)$ and, if $r+1<R$, to $(r+1,c)$ and $(r+1,c-1)$. We draw it with one ring of nine vertices for every $r$, one ring
+around the other (Figure~\ref{fig:graphs}, left). So $T_R$ is planar. It has $9R$ vertices and $27R-18$ edges, the vertices of the first and of the last ring have degree $4$, and
+all others have degree $6$.
+
+The map $(r,c)\mapsto c-r$ modulo $3$ is a proper coloring with three colors. There are only the six colorings that arise from it by
+renaming the colors, because in a coloring with three colors the colors of one triangle determine those of every triangle that shares an
+edge with it, and so on. Hence $P_{T_R}(3)=6$.
+
+\begin{proposition}[by computation]\label{prop:tubes}
+The values of $P_{T_R}$ for $R=7$ and $R=8$ are those in Table~\textup{\ref{tab:tubes}}. In particular $T_7$ and $T_8$ satisfy \eqref{eq:fail} for $k=4$.
+\end{proposition}
+
+\begin{table}[ht]
+\caption{Two triangulated cylinders, with $63$ and $72$ vertices. In both cases $P(3)=6$. The last column is $P(3)P(5)/P(4)^2$, rounded.}
+\label{tab:tubes}
+\centering\small
+\begin{tabular}{crrc}
+\toprule
+ & \multicolumn{1}{c}{$P(4)$} & \multicolumn{1}{c}{$P(5)$} & quotient\\
+\midrule
+$T_7$ & 4607215512576 & 3559842014097289804069740 & 1.0062\\
+$T_8$ & 153689005667328 & 5572530557509663537741260780 & 1.4155\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+This proves Theorem~\ref{thm:main}(b). For $T_8$ also the partition numbers violate log-concavity: $a_3=1$ and
+\[
+a_4=6403708569471,\qquad a_5=46437754645907459105941035>a_4^2 .
+\]
+With $T_8$ we get connected examples for Question 6.4 without a passage to large $t$.
+
+\begin{proposition}\label{prop:chain}
+Let $t\ge1$. Take $t$ copies of $T_8$ and join each copy to the next one by an edge between two vertices of degree $4$, so that every
+vertex is used at most once. The result $F$ is a connected planar graph with $72t$ vertices and maximum degree $6$, and
+$a_4(F)^2<a_3(F)\,a_5(F)$. So $F$ is $\sigma$-unreal.
+\end{proposition}
+
+\begin{proof}
+Write $T=T_8$. An edge that joins two disjoint graphs multiplies the number of colorings with $q$ colors by $(q-1)/q$. So
+$P_F(q)=P_T(q)^t\,((q-1)/q)^{t-1}$. By \eqref{eq:surj} and since $P_F(2)=0$,
+\[
+3!\,a_3(F)=P_F(3),\quad 4!\,a_4(F)\le P_F(4),\quad 5!\,a_5(F)\ge P_F(5)\Bigl(1-\frac{5P_F(4)}{P_F(5)}\Bigr).
+\]
+Here $P_F(4)/P_F(5)\le P_T(4)/P_T(5)<10^{-13}$. Let $\rho=P_T(3)P_T(5)/P_T(4)^2$. By Table~\ref{tab:tubes} we have $\rho>1.41$. Since
+$\frac23\cdot\frac45=\frac{128}{135}\cdot\bigl(\frac34\bigr)^2$ and $\frac{128}{135}\rho>1$,
+\begin{align*}
+\frac{a_3(F)\,a_5(F)}{a_4(F)^2}\ &\ge\ \frac{4!^2}{3!\,5!}\;\rho^{t}\Bigl(\frac{128}{135}\Bigr)^{t-1}\bigl(1-10^{-12}\bigr)\\
+&\ge\ \frac45\cdot1.41\cdot\bigl(1-10^{-12}\bigr)\ >\ 1.\qedhere
+\end{align*}
+\end{proof}
+
+\subsection*{The triangular lattice}
+The graphs $T_R$ are pieces of the triangular lattice, and its colorings are a classical subject of statistical physics. Let $W(q)$ be the
+limit of $P(q)^{1/n}$ for larger and larger pieces with $n$ vertices. Then $W(3)=1$, and Baxter \cite{Baxter} found $W(q)$ for $q\ge4$. Shrock and Tsai
+\cite[Table II]{ST} list the values $W(4)=1.46100$ and $W(5)=2.26411$.
+Since $W(4)^2<2.135<W(3)W(5)$, one expects \eqref{eq:fail} for $k=4$ on all large pieces that have a coloring with three colors. In the physics papers that we have seen this consequence is not mentioned, but it needs nothing more than that table. What we add
+is the connection with the conjecture and with the questions above, and graphs that are small enough for an exact count.
+
+\section{Bipartite graphs}\label{sec:bipartite}
+
+The proof of Theorem~\ref{thm:main}(a) compares a lower bound for $P(4)$, which holds for every bipartite graph, with the mean of $P(3)$ over a
+class of random bipartite graphs.
+
+\begin{lemma}[Csikv\'ari and Lin {\cite[Theorem 1.1 and Corollary 1.2]{CL}}]\label{lem:cl}
+Let $G$ be a bipartite graph with $n$ vertices and $\ell$ edges. Then $P_G(q)\ge q^n(1-1/q)^\ell$ for every integer $q\ge2$.
+\end{lemma}
+
+\begin{proof}
+We repeat their short proof. Let $X$ and $Y$ be the classes of $G$, and let $u\in X$ and $v\in Y$ be not adjacent. We show that at most $P_G(q)/q$ of
+the colorings $f$ of $G$ have $f(u)=f(v)$. Then the edge $uv$ can be added at the cost of a factor of at least $1-1/q$, and the lemma follows by
+adding the edges between $X$ and $Y$ one by one to a graph without edges.
+
+Let $i\ne j$ be two colors, and let $f$ be a coloring with $f(u)=f(v)=i$. Let $K$ be the component of $v$ in the subgraph induced by the vertices
+of the colors $i$ and $j$. Along the edges of $K$ the colors $i$ and $j$ alternate, and so do $X$ and $Y$. Since $v\in Y$ has color $i$, all vertices of $K$ in $X$ have color $j$. So $u$ is not in $K$. If we exchange $i$ and $j$ on
+$K$, we get a coloring with $f(u)=i$ and $f(v)=j$. The same exchange leads back, so different colorings $f$ give different results. Hence there are at least
+as many colorings with $f(u)=i$ and $f(v)=j$ as with $f(u)=f(v)=i$. This holds for each of the $q-1$ colors $j\ne i$, so at most the $q$-th part of
+the colorings with $f(u)=i$ has $f(v)=i$. Now sum over $i$.
+\end{proof}
+
+Let $N\ge1$ and $M=7N$. Let $X$ and $Y$ be two sets of $2N$ vertices. In each of them $N$ vertices have three \emph{ends} and $N$ vertices have
+four ends, so $X$ and $Y$ have $M$ ends each. A \emph{matching} is a bijection $\beta$ from the ends of $X$ to the ends of $Y$. It defines a
+bipartite graph $G_\beta$ with the classes $X$ and $Y$, in which $u\in X$ and $v\in Y$ are adjacent if $\beta$ maps some end of $u$ to an end of $v$.
+The graph has $4N$ vertices, at most $M$ edges and maximum degree at most $4$. Let $E_N$ be the mean of $P_{G_\beta}(3)$ over all $M!$ matchings.
+
+For $A=(A_1,A_2,A_3)$ with $A_1+A_2+A_3=M$ let $\lambda_A$ and $\mu_A$ be the coefficients of $x_1^{A_1}x_2^{A_2}x_3^{A_3}$ in
+\begin{gather*}
+\bigl[(x_1^3+x_2^3+x_3^3)(x_1^4+x_2^4+x_3^4)\bigr]^N\quad\text{and}\\
+\Bigl[\prod_{d\in\{3,4\}}\bigl((x_2+x_3)^d+(x_1+x_3)^d+(x_1+x_2)^d\bigr)\Bigr]^N .
+\end{gather*}
+
+\begin{lemma}\label{lem:mean}
+$\displaystyle E_N=\sum_A \lambda_A\,\mu_A\,\frac{A_1!\,A_2!\,A_3!}{M!}$.
+\end{lemma}
+
+\begin{proof}
+Color the vertices of $X$ with the colors $1,2,3$, and give every end the color of its vertex. There are $\lambda_A$ colorings for which
+$A_c$ ends have color $c$, for $c=1,2,3$. Fix one of them and let $\beta$ be random. Every end of $Y$ receives the color of the end of $X$ that is mapped
+to it, and all $M!/(A_1!A_2!A_3!)$ ways to give $A_c$ ends of $Y$ the color $c$ are equally likely. A coloring of $Y$ completes the given one to a
+proper coloring of $G_\beta$ if and only if no vertex of $Y$ has a color that one of its ends has received. A vertex of $Y$ with $d$ ends and the color $1$ allows the
+received colors $2$ and $3$ at its ends. This is the summand $(x_2+x_3)^d$, and it is similar for the colors $2$ and $3$. So $\mu_A$ is the number of pairs that consist
+of a way to distribute the received colors, with $A_c$ ends of color $c$, and a coloring of $Y$ that fits it. Hence the mean number of
+colorings of $Y$ that complete the given one is $\mu_A$ divided by $M!/(A_1!A_2!A_3!)$.
+\end{proof}
+
+\begin{proposition}[by computation]\label{prop:mean}
+If $N=220$, then $E_N^2<2\,(2187/64)^N$.
+\end{proposition}
+
+The number $E_{220}$ is a fraction whose numerator has $1090$ digits. It is $6.703\ldots\cdot10^{168}$, and the square root of the right side is
+$7.146\ldots\cdot10^{168}$.
+
+\begin{proof}[Proof of Theorem~\textup{\ref{thm:main}(a)}]
+Let $N=220$. Some matching $\beta$ has $P_{G_\beta}(3)\le E_N$. The graph $G=G_\beta$ is bipartite with $880$ vertices, at most $7N$ edges and maximum
+degree at most $4$. It has $P_G(2)\ge2$, and by Lemma~\ref{lem:cl}
+\[
+P_G(4)\ \ge\ 4^{4N}\Bigl(\frac34\Bigr)^{7N}=\Bigl(\frac{3^7}{4^3}\Bigr)^N=\Bigl(\frac{2187}{64}\Bigr)^N .
+\]
+So $P_G(3)^2\le E_N^2<2\,(2187/64)^N\le P_G(2)\,P_G(4)$.
+\end{proof}
+
+\subsection*{Remarks}
+The proof works for every matching $\beta$ with
+\[
+P_{G_\beta}(3)^2<2\,(2187/64)^N ,
+\]
+and by Markov's inequality the share of the other matchings is at most
+$E_N/\sqrt{2(2187/64)^N}$. This bound is $0.938$ for $N=220$, $0.288$ for $N=300$ and $0.063$ for $N=400$ (rounded up). So for $N=400$ more than nine
+of ten matchings give an example. Numerically $E_N^{1/N}$ tends to $5.751$, while $\sqrt{2187/64}=5.845\ldots$, so one expects that the bound tends to $0$.
+
+The mixture of two degrees matters for this argument. For random bipartite graphs in which all degrees are $3$, or all are $4$, let $w_3$ and $w_4$ be the growth
+rates per vertex of the mean number of colorings with three colors and of the bound of Lemma~\ref{lem:cl} for four colors. One would need $w_3^2<w_4$, but
+numerically $w_3^2$ and $w_4$ are $2.667$ and $2.598$ for degree $3$, and $2.2553$ and $2.25$ for degree $4$.
+
+\section{Blow-ups of the \texorpdfstring{$3$}{3}-sun}\label{sec:sun}
+
+For $a,b\ge1$ let $S(a,b)$ be the graph whose vertex set consists of three sets $A_1,A_2,A_3$ with $a$ vertices each and three sets
+$B_1,B_2,B_3$ with $b$ vertices each. For $i\ne j$ all edges between $B_i$ and $B_j$ and all edges between $A_i$ and $B_j$ are there, and there are no
+other edges (Figure~\ref{fig:graphs}, right). The graph contains triangles, and the three sets $A_i\cup B_i$ are independent. So its chromatic number is $3$. For $a=b$ these are Seymour's
+graphs, see \cite[Theorem 1.2]{Fad}.
+
+For $q\ge3$ let $\Gamma_q$ be the set of all integer vectors $(u;x_1,x_2,x_3)$ with $u\ge0$, $x_1,x_2,x_3\ge1$ and $u+x_1+x_2+x_3=q$. Let
+\[
+f(u;x_1,x_2,x_3)=\sum_{i=1}^3\bigl(b\log x_i+a\log(u+x_i)\bigr)\qquad\text{and}\qquad g_q=\max_{\Gamma_q}f .
+\]
+
+\begin{lemma}\label{lem:growth}
+For all $t\ge1$ and $q\ge3$ we have $e^{t g_q}\le P_{S(ta,tb)}(q)\le 14^q\,e^{t g_q}$.
+\end{lemma}
+
+\begin{proof}
+For $(u;x_1,x_2,x_3)\in\Gamma_q$ reserve $u$ colors for the sets $A_1,A_2,A_3$ together and $x_i$ colors for $A_i$ and $B_i$. Color each vertex of $B_i$ with
+one of $x_i$ colors and each vertex of $A_i$ with one of $u+x_i$ colors. All these colorings are proper, and there are $e^{t f(u;x_1,x_2,x_3)}$
+of them. This is the lower bound.
+
+In a proper coloring the sets among $A_1,\dots,B_3$ on which a given color occurs are all among $A_1,A_2,A_3$ or all among $A_i,B_i$ for one $i$. So there
+are $8+2\cdot3=14$ possibilities for a color, if we count the case that it does not occur, and at most $14^q$ for all colors together. Fix the
+possibility for each color, such that every set has a color. Let $x_i$ be the number of colors that occur on $B_i$, and $u$ the number of the others. Then $(u;x_1,x_2,x_3)\in\Gamma_q$, at most $u+x_i$ colors
+occur on $A_i$, and so there are at most $e^{t f(u;x_1,x_2,x_3)}$ colorings of this kind.
+\end{proof}
+
+\begin{theorem}\label{thm:sun}
+Let $m,d\ge1$ be integers, $s=m+d$ and $k=3m+d+1$. Suppose that the integers $a,b\ge1$ satisfy
+\begin{equation}\label{eq:cond}
+2a\log\frac{s+1}{s}\ <\ b\log\frac{m+1}{m}\ <\ 2a\log\frac{s}{s-1}.
+\end{equation}
+Then $2g_k<g_{k-1}+g_{k+1}$, and $S(ta,tb)$ satisfies \eqref{eq:fail} for all sufficiently large $t$.
+\end{theorem}
+
+Here $s\ge2$. For every $m$ and $d$ there are $a$ and $b$ with \eqref{eq:cond}, because $\log\frac{s+1}{s}<\log\frac{s}{s-1}$ and there is a rational number $b/a$
+between the two bounds. Every $k\ge5$ has the form $3m+d+1$, for example with $m=1$. So Theorem~\ref{thm:sun} implies Theorem~\ref{thm:main}(c).
+
+\begin{proof}
+The second claim follows from the first by Lemma~\ref{lem:growth}: if $t(g_{k-1}+g_{k+1}-2g_k)>2k\log14$, then for $P=P_{S(ta,tb)}$
+\[
+P(k)^2\ \le\ 14^{2k}e^{2tg_k}\ <\ e^{t(g_{k-1}+g_{k+1})}\ \le\ P(k-1)\,P(k+1).
+\]
+For the first claim let
+\[
+D_1=b\log\tfrac{m+1}{m}-2a\log\tfrac{s+1}{s}>0,\qquad D_2=2a\log\tfrac{s}{s-1}-b\log\tfrac{m+1}{m}>0 .
+\]
+The vectors $(d;m,m,m)\in\Gamma_{k-1}$ and $(d-1;m+1,m+1,m+1)\in\Gamma_{k+1}$ show that $g_{k-1}\ge3b\log m+3a\log s$ and
+$g_{k+1}\ge3b\log(m+1)+3a\log s$. So $\frac12(g_{k-1}+g_{k+1})\ge Q$ with
+\[
+Q=\tfrac32\,b\log\bigl(m(m+1)\bigr)+3a\log s .
+\]
+We show that $f(u;x_1,x_2,x_3)<Q$ for every vector in $\Gamma_k$. For fixed $u$ the function $x\mapsto b\log x+a\log(u+x)$ is concave.
+
+\emph{Let $u=d$.} Then $x_1+x_2+x_3=3m+1$. By concavity $f$ is largest for $\{x_1,x_2,x_3\}=\{m,m,m+1\}$, where it is $b\log(m^2(m+1))+a\log(s^2(s+1))=Q-\frac12D_1$.
+
+\emph{Let $u=d-1$.} Then $x_1+x_2+x_3=3m+2$. By concavity $f$ is largest for $\{x_1,x_2,x_3\}=\{m,m+1,m+1\}$, where it is $b\log(m(m+1)^2)+a\log((s-1)s^2)=Q-\frac12D_2$.
+
+\emph{Let $u\ge d+1$ or $u\le d-2$.} By concavity
+\[
+f(u;x_1,x_2,x_3)\ \le\ K(u):=3b\log\frac{k-u}{3}+3a\log\frac{k+2u}{3},
+\]
+where the arguments are the means of the $x_i$ and of the $u+x_i$. We consider $K$ for all real $u$ with $0\le u<k$. It is concave there. At $u=d+1$ the two arguments are
+$m$ and $s+1$, so $K(d+1)=Q-\frac32D_1$, and
+\[
+K'(d+1)=-\frac bm+\frac{2a}{s+1}<-b\log\frac{m+1}{m}+2a\log\frac{s+1}{s}=-D_1<0,
+\]
+because $\frac1{y+1}<\log\frac{y+1}{y}<\frac1y$ for all $y>0$. So $K$ is decreasing from $d+1$ on, and $K(u)\le K(d+1)<Q$ for all $u\ge d+1$.
+If $d\ge2$, then at $u=d-2$ the two arguments are $m+1$ and $s-1$, so $K(d-2)=Q-\frac32D_2$, and by the same inequalities, with $y=m$ and with $y=s-1$,
+\[
+K'(d-2)=-\frac b{m+1}+\frac{2a}{s-1}>-b\log\frac{m+1}{m}+2a\log\frac{s}{s-1}=D_2>0 .
+\]
+So $K$ is increasing up to $d-2$, and $K(u)\le K(d-2)<Q$ for $0\le u\le d-2$.
+\end{proof}
+
+For Seymour's graphs, where $a=b$, both inequalities in \eqref{eq:cond} are true if $d=m+1$ and $s=2m+1$, because then each of them is equivalent to $4m(m+1)<(2m+1)^2$. So for every
+$m\ge1$ the graphs $S(n,n)$ satisfy \eqref{eq:fail} at $k=4m+2$, if $n$ is large. The case $m=1$ is Seymour's theorem.
+
+Table~\ref{tab:suns} shows for small $k$ the smallest graphs $S(a,b)$ with \eqref{eq:fail}. The values of $P_{S(a,b)}$ come from the formula
+\[
+P_{S(a,b)}(q)=\sum_{(u;x_1,x_2,x_3)\in\Gamma_q}\frac{q!}{u!\,x_1!\,x_2!\,x_3!}\prod_{i=1}^3\operatorname{sur}(b,x_i)\,(u+x_i)^a,
+\]
+in which $x_i$ is the number of colors that occur on $B_i$ and $\operatorname{sur}(b,x)$ is the number of maps from $b$ vertices onto $x$ colors.
+
+\begin{table}[ht]
+\caption{The smallest numbers $3(a+b)$ of vertices for which $S(a,b)$ satisfies \eqref{eq:fail}. The last column is $P(k-1)P(k+1)/P(k)^2$, rounded.}
+\label{tab:suns}
+\centering
+\begin{tabular}{cccrc}
+\toprule
+$k$ & $a$ & $b$ & vertices & quotient\\
+\midrule
+5 & 12 & 19 & 93 & 1.1481\\
+6 & 28 & 28 & 168 & 1.0671\\
+7 & 51 & 37 & 264 & 1.0366\\
+8 & 28 & 50 & 234 & 1.0263\\
+9 & 51 & 65 & 348 & 1.0089\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Proof of Corollary~\ref{cor:brw}}
+
+Let $G$ be the graph of Theorem~\ref{thm:main}(a), and let $H$ be a star with $D\ge4$ edges. By Lemma~\ref{lem:copies} with $k=3$ the disjoint union
+of $H$ and $t$ copies of $G$ is $\sigma$-unreal for all large $t$, and its partition numbers are not log-concave. It is bipartite with maximum degree $D$. This answers
+6.3. The edge density of a graph with $n$ vertices and maximum degree $D$ is at most $D/(n-1)$, so these graphs also give another answer to 6.2. The graphs of
+Proposition~\ref{prop:chain} are planar, so they can be embedded in every surface. This answers 6.4.\qed
+
+\section{Computations}\label{sec:computations}
+
+The programs are ancillary files of this paper. They are written in Python and need no other packages. Every inequality that a proof takes from
+them is checked with exact integers or fractions, and only the printed quotients are rounded. Each program takes less than a minute.
+
+\begin{itemize}
+\item \file{verify.py} builds $T_7$ and $T_8$, there called $T(9,7)$ and $T(9,8)$, from the definition, checks the degrees and, by Euler's formula, the planarity, and counts the partitions into $3$, $4$ and $5$
+independent sets by adding one vertex after the other. It does the same count for two copies of $T_8$ joined by an edge. It computes $E_{220}$ by
+Lemma~\ref{lem:mean} and compares the formula for $N=1$ with the mean over all $5040$ matchings. The coefficients $\lambda_A$ and $\mu_A$ are found one after
+the other: if $F=p^N$, then $p\,x_1\partial F/\partial x_1=N\,F\,x_1\partial p/\partial x_1$, and this gives each coefficient of $F$ from earlier ones. The program also checks
+Table~\ref{tab:suns}, the formula for $P_{S(a,b)}$ against a direct count for $a,b\le3$, and Lemma~\ref{lem:cl} for all graphs with classes of three
+vertices. For all $m$ and $d$ with $k=3m+d+1\le24$ it takes the first pair $a,b$ with \eqref{eq:cond} and confirms $2g_k<g_{k-1}+g_{k+1}$ by trying all vectors.
+\item \file{second\_check.py} has no code in common with it. It counts the colorings of $T_7$ and $T_8$ ring by ring, uses a formula with signs for $P_{S(a,b)}$, and finds the same value of
+$E_{220}$ with the formula
+\[
+E_N=\frac{3^{M}}{243^{2N}\,M!}\sum_{h+i+j=M}(-1)^{i+j}\,2^{h}\,h!\,i!\,j!\;C(h,i,j)^2 .
+\]
+Here $C(h,i,j)$ is the coefficient of $s^hz^iw^j$ in the $N$-th power of
+$(s^3+6szw+z^3+w^3)(s^4+12s^2zw+4sz^3+4sw^3+6z^2w^2)$. This is Lemma~\ref{lem:mean} in the coordinates $s=x_1+x_2+x_3$, $z=x_1+\omega x_2+\omega^2x_3$ and
+$w=x_1+\omega^2x_2+\omega x_3$ with $\omega=e^{2\pi i/3}$, in which the map $x_c\mapsto s-x_c$ doubles $s$ and changes the signs of $z$ and $w$. Called with the arguments
+$300$ and $400$ the program also gives the shares for these $N$ in Section~\ref{sec:bipartite}, which takes about two minutes.
+\item \file{numbers.json} contains the numbers in full, among them $E_{220}$.
+\end{itemize}
+
+The proofs of Theorem~\ref{thm:main}(c), of Theorem~\ref{thm:sun} and of all lemmas use no computation. Theorem~\ref{thm:main}(a) rests on Proposition~\ref{prop:mean}, and
+Theorem~\ref{thm:main}(b) and Proposition~\ref{prop:chain} rest on Proposition~\ref{prop:tubes}. The growth rates that we give as numerical in Sections~\ref{sec:bipartite}
+and~\ref{sec:questions} were computed in floating point and are not used in any proof.
+
+\section{Questions}\label{sec:questions}
+
+\begin{question}
+Are there infinitely many $\sigma$-unreal graphs with maximum degree $3$? No connected $3$-regular graph with $10$ to $16$ vertices is
+$\sigma$-unreal \cite[Table 2]{BRW}.
+\end{question}
+
+\begin{question}
+Is there a bipartite graph that satisfies \eqref{eq:fail} for some $k\ge4$?
+\end{question}
+
+We looked at random bipartite graphs in which each class has vertices of two consecutive degrees. The average degree of each class took the values from $0.6k$ to
+$1.8k$ in steps of $0.05k$, and the two classes may have different average degrees. Let $\ell_q$ be the logarithm of the growth rate per vertex of the mean number of
+colorings with $q$ colors. It is a maximum over the shares of the $q$ colors, and these maxima were found by iteration from many starting points. Numerically
+$2\ell_k-\ell_{k-1}-\ell_{k+1}$ was larger than $0.0024$ in all these cases for $4\le k\le8$, so this gave no sign of such a graph.
+
+\begin{question}
+What is the smallest number of vertices of a planar graph that satisfies \eqref{eq:fail} for $k=4$, and of a bipartite graph that satisfies it for $k=3$?
+\end{question}
+
+No graph with at most $10$ vertices satisfies \eqref{eq:fail} for any integer $k$, by an exhaustive computation of Tangle Network \cite{Tangle}. The
+same source notes that the smallest of Seymour's graphs with \eqref{eq:fail} for $k=6$ has $168$ vertices, which agrees with Table~\ref{tab:suns}.
+
+\subsection*{Acknowledgments}
+The examples, the proofs, the programs and the text were made with generative AI tools under the author's direction. The author takes full responsibility for the contents.
+
+\begin{thebibliography}{99}
+\raggedright
+
+\bibitem{Baxter}
+R. J. Baxter, $q$ colourings of the triangular lattice, \emph{J. Phys. A} \textbf{19} (1986), 2821-2839.
+\href{https://doi.org/10.1088/0305-4470/19/14/019}{doi:10.1088/0305-4470/19/14/019}.
+
+\bibitem{Brenti92}
+F. Brenti, Expansions of chromatic polynomials and log-concavity, \emph{Trans. Amer. Math. Soc.} \textbf{332} (1992), 729-756.
+\href{https://doi.org/10.1090/S0002-9947-1992-1069745-7}{doi:10.1090/S0002-9947-1992-1069745-7}.
+
+\bibitem{Brenti94}
+F. Brenti, Log-concave and unimodal sequences in algebra, combinatorics, and geometry: an update, in \emph{Jerusalem Combinatorics '93},
+Contemp. Math. \textbf{178}, Amer. Math. Soc., Providence, RI, 1994, 71-89.
+\href{https://doi.org/10.1090/conm/178/01893}{doi:10.1090/conm/178/01893}.
+
+\bibitem{BRW}
+F. Brenti, G. F. Royle, and D. G. Wagner, Location of zeros of chromatic and related polynomials of graphs, \emph{Canad. J. Math.} \textbf{46}
+(1994), 55-80. \href{https://doi.org/10.4153/CJM-1994-002-3}{doi:10.4153/CJM-1994-002-3}.
+
+\bibitem{BE}
+J. I. Brown and A. Erey, On the roots of $\sigma$-polynomials, \emph{J. Graph Theory} \textbf{82} (2016), 90-102.
+\href{https://arxiv.org/abs/1311.6426}{arXiv:1311.6426}.
+
+\bibitem{CL}
+P. Csikv\'ari and Z. Lin, Sidorenko's conjecture, colorings and independent sets, \emph{Electron. J. Combin.} \textbf{24} (2017), no. 1,
+Paper P1.2. \href{https://arxiv.org/abs/1603.05888}{arXiv:1603.05888}.
+
+\bibitem{Eriksson}
+L. Eriksson, Golden-ratio cycle threshold, complete generalized-wheel classification, and exact complete bipartite classification for
+Zhang-Dong's Problem 6 (title shortened), preprint, Zenodo, 2026.
+\href{https://doi.org/10.5281/zenodo.24731707}{doi:10.5281/zenodo.24731707}.
+
+\bibitem{Fad}
+S. Fadnavis, On Brenti's conjecture about the log-concavity of the chromatic polynomial, \emph{European J. Combin.} \textbf{33} (2012),
+1842-1846. \href{https://arxiv.org/abs/1104.0707}{arXiv:1104.0707}.
+
+\bibitem{Huh}
+J. Huh, Milnor numbers of projective hypersurfaces and the chromatic polynomial of graphs, \emph{J. Amer. Math. Soc.} \textbf{25} (2012),
+907-927. \href{https://arxiv.org/abs/1008.4749}{arXiv:1008.4749}.
+
+\bibitem{Lumina}
+LuminaBench, The real clique-number bound for chromatic polynomials of cycles, GitHub repository \file{solved-conjectures}, 26 November 2026.
+\url{https://github.com/LuminaBench/solved-conjectures/tree/main/solves/chromatic-cycle-clique-bound}.
+
+\bibitem{MN}
+J. M. M\o ller and G. Nord, Chromatic polynomials of simplicial complexes, \emph{Graphs Combin.} \textbf{32} (2016), 745-772.
+\href{https://arxiv.org/abs/1212.0305}{arXiv:1212.0305}.
+
+\bibitem{Newton}
+T. Newton, Counterexamples to log-concavity of simplicial Stirling numbers, preprint, Zenodo, 2026.
+\href{https://doi.org/10.5281/zenodo.25065329}{doi:10.5281/zenodo.25065329}.
+
+\bibitem{Schubr}
+S. Schubr, Simplicial Stirling numbers need not be log-concave, preprint, version 2, Zenodo, 2026.
+\href{https://doi.org/10.5281/zenodo.25114387}{doi:10.5281/zenodo.25114387}.
+
+\bibitem{Seymour}
+P. Seymour, Two chromatic polynomial conjectures, \emph{J. Combin. Theory Ser. B} \textbf{70} (1997), 184-196.
+\href{https://doi.org/10.1006/jctb.1997.1749}{doi:10.1006/jctb.1997.1749}.
+
+\bibitem{ST}
+R. Shrock and S.-H. Tsai, Ground state entropy of Potts antiferromagnets and the approach to the two-dimensional thermodynamic limit,
+\emph{Phys. Rev. E} \textbf{58} (1998), 4332-4339. \href{https://arxiv.org/abs/cond-mat/9808057}{arXiv:cond-mat/9808057}.
+
+\bibitem{Tangle}
+Tangle Network, Claim screen of 29 November 2026, entry 2611.32465\#4, GitHub repository \file{agent-eval}.
+\url{https://github.com/tangle-network/agent-eval/tree/main/benchmarks/claim-screen/2026-11-29}.
+
+\bibitem{ZD}
+M. Zhang and F. Dong, A sharp form of Welsh's log-concavity inequality for chromatic polynomials, preprint, 2026.
+\href{https://arxiv.org/abs/2611.32465}{arXiv:2611.32465}.
+
+\bibitem{Zhao}
+H. Zhao, \emph{Chromaticity and adjoint polynomials of graphs}, PhD thesis, University of Twente, 2005.
+\url{https://ris.utwente.nl/ws/files/6119996/thesis_Zhao.pdf}.
+
+\bibitem{ZLL}
+H. Zhao, R. Liu, and X. Li, The roots of $\sigma$-polynomials, \emph{Appl. Math. J. Chinese Univ. Ser. B} \textbf{18} (2003), no. 2, 230-234.
+\href{https://doi.org/10.1007/s11766-003-0029-y}{doi:10.1007/s11766-003-0029-y}.
+
+\end{thebibliography}
+
+\end{document}
