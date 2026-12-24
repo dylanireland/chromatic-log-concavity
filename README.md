@@ -2,7 +2,7 @@
 
 By Dylan Ireland, December 2026. Not peer reviewed. Corrections are welcome: please open an issue.
 
-<!-- paper: add the Hexagon link here -->
+The paper is on Hexagon: [hexagon:2612.07342](https://hexagonmath.org/2612.07342).
 
 The paper is [paper.tex](paper.tex): *Welsh's log-concavity inequality for chromatic polynomials fails for
 bipartite and for planar graphs*.
