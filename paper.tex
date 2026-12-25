@@ -31,7 +31,9 @@ the inequality can fail at every integer $k\ge3$, already for graphs of chromati
 it always holds. For $k=3$ there is a bipartite graph with $880$ vertices and maximum degree at most $4$. Its
 existence follows from a lower bound of Csikv\'ari and Lin for $P(4)$ and from the mean of $P(3)$ over a class of random
 graphs, which we compute exactly. For $k=4$ a triangulated cylinder with $63$ vertices, a planar graph of maximum degree
-$6$, is an example. That large pieces of the triangular lattice should be examples can be read off known growth rates. For
+$6$, is an example. That large pieces of the triangular lattice should be examples can be read off known growth rates.
+Larger bipartite graphs of the first kind, and graphs that are not planar for $k=4$, were found shortly before in a public
+repository, which the first version of this paper did not know. For
 $k\ge5$ we give a short proof for Seymour's construction with two different class sizes. So no multiple of the chromatic
 number is a bound from which on the inequality always holds, as Fadnavis expected. It also follows that the numbers of
 partitions of the vertex set into $j$ independent sets need not be log-concave in $j$, even for planar graphs of maximum
@@ -64,7 +66,8 @@ $P_G(q)=q^{|V(G)|}$. We show that it can fail for every larger $k$, and that thr
 For large $k$ failures were known. Fadnavis \cite[Section 3]{Fad} joined Seymour's graphs with complete graphs and obtained failures of
 \eqref{eq:lc} at arbitrarily large $k$. With a fixed complete graph on $k-6$ vertices and large graphs of Seymour the same
 construction gives a failure at every $k\ge6$, because the join multiplies the quotient $P(k-1)P(k+1)/P(k)^2$ only by a factor larger than $\frac67$. But the chromatic number of these
-graphs is $k-3$. New here are the values $k=3$, $4$ and $5$, and for every $k$ a chromatic number of at most $3$.
+graphs is $k-3$. For $k=3$, $4$ and $5$ failures were found shortly before this paper, see below. New here are planar graphs for $k=4$ and, for
+every $k\ge5$, graphs of chromatic number $3$.
 
 \begin{theorem}\label{thm:main}
 For every integer $k\ge3$ there is a graph $G$ with $\chi(G)\le3$ and
@@ -85,6 +88,18 @@ Parts (a) and (b) rest on finite computations with exact integers and fractions 
 has a proof without computation. Part (a) is an existence proof. We do not know an explicit bipartite graph with \eqref{eq:fail}. Part (b) is only a short
 step away from known results on the triangular lattice (Section~\ref{sec:planar}), and the graphs in part (c) are Seymour's
 graphs with two class sizes instead of one.
+
+\subsection*{Results found shortly before}
+The first version of this paper was written without knowledge of the repository \cite{Sniper} of the GitHub user FlareZ123. It contains the
+following results, all from 12 December 2026. For every $g$ there is a connected bipartite graph with maximum degree at most $4$ and girth at least
+$g$ that satisfies \eqref{eq:fail} for $k=3$. The method is the same as in Section~\ref{sec:bipartite}: the lower bound of Csikv\'ari and Lin for
+$P(4)$, and the mean of $P(3)$ over random bipartite graphs with vertices of degree $3$ and $4$, which is bounded there with a computer. Without the
+condition on the girth at most $56{,}000$ vertices are needed. A connected graph with $68$ vertices and chromatic number $3$ satisfies \eqref{eq:fail}
+for $k=4$, and joins of such graphs with complete graphs do so for every larger $k$. For the numbers of partitions in
+Section~\ref{sec:copies} the corresponding inequalities fail as well. Finally, \eqref{eq:lc} holds for all $k$ if $G$ is bipartite with maximum degree at most
+$3$. (We have read these texts, but we have not repeated their computations.) So the failures at $k=3$, $4$ and $5$ and the bipartite graphs in
+Corollary~\ref{cor:brw} with $D=4$ were found there first. What remains new here are the planar graphs and with them the answer to Question 6.4 below, the
+graphs of chromatic number $3$ for every $k\ge5$, and for $k=3$ the exact mean and the number $880$.
 
 \subsection*{Bounds in terms of the chromatic number}
 Fadnavis \cite[Section 4]{Fad} notes that \eqref{eq:lc} might hold for all $k>C\chi(G)$ with a constant $C$, expects that this is
@@ -118,7 +133,8 @@ $D\ge4$ there are infinitely many bipartite $\sigma$-unreal graphs with maximum 
 $a_1(G),a_2(G),\dots$ is not log-concave.
 \end{corollary}
 
-The planar graphs can be chosen connected (Proposition~\ref{prop:chain}), so both answers are also no for connected graphs.
+The planar graphs can be chosen connected (Proposition~\ref{prop:chain}), so both answers are also no for connected graphs. The bipartite graphs of maximum
+degree $4$ were found first in \cite{Sniper}.
 
 Question 6.2 was answered by Zhao, Liu and Li \cite{ZLL} in 2003, and this answer is also no. The $\sigma$-polynomial of a join is the product of the two
 $\sigma$-polynomials. So the join of one $\sigma$-unreal graph with an independent set of $m$ vertices is $\sigma$-unreal, and its density tends to
@@ -127,14 +143,14 @@ complete bipartite graph $K_{3,m}$, which can be embedded in a given surface onl
 
 For 6.3 an answer was within reach since 1997. Take $t$ disjoint copies of a fixed graph $G$ with $P_G(6)^2<P_G(5)P_G(7)$,
 which exists by Seymour's theorem, and let $t$ grow. The maximum degree stays the same, the density tends to $0$, and by
-Lemma~\ref{lem:copies} below, with $H=G$, these graphs are $\sigma$-unreal for all large $t$. What Corollary~\ref{cor:brw} adds is the answer to 6.4 and
-the small maximum degree.
+Lemma~\ref{lem:copies} below, with $H=G$, these graphs are $\sigma$-unreal for all large $t$. What Corollary~\ref{cor:brw} adds is the answer to 6.4,
+and for the small maximum degree $4$ in the answer to 6.3 see \cite{Sniper}.
 
 Brenti asked whether the sequence $a_1(G),a_2(G),\dots$ is log-concave for every graph $G$ (see the end of \cite{BE}) and later stated this as a
 conjecture \cite[Conjecture 3.11]{Brenti94}, which we quote from \cite{MN}. According to Erey's thesis \cite[Conjecture 2.3.8]{Erey}, Read and Tutte mentioned a stronger form of the question already in 1988. By the argument with disjoint copies Seymour's theorem already implies that it is false.
 According to the review of \cite{Seymour} in zbMATH, his theorem says that the quotient $P(6)^2/(P(5)P(7))$ can be arbitrarily small, and it disproves several
-other conjectures of Brenti as well. So we regard this consequence as his. What we add is that planar graphs of maximum degree $6$ and bipartite graphs of maximum
-degree $4$ are counterexamples too. The graph $T_8$ in Section~\ref{sec:planar} is a planar one with $72$ vertices. M\o ller and Nord \cite[Question 2.44]{MN} asked the same
+other conjectures of Brenti as well. So we regard this consequence as his. What we add is that planar graphs of maximum degree $6$ are counterexamples too, and by \cite{Sniper} so are
+bipartite graphs of maximum degree $4$. The graph $T_8$ in Section~\ref{sec:planar} is a planar one with $72$ vertices. M\o ller and Nord \cite[Question 2.44]{MN} asked the same
 question for simplicial complexes. There Newton \cite{Newton} and Schubr \cite{Schubr} found counterexamples in every dimension at least $2$, and
 Newton also for the values of the corresponding chromatic polynomials. Their constructions do not cover graphs.
 
@@ -476,11 +492,12 @@ and~\ref{sec:questions} were computed in floating point and are not used in any 
 
 \begin{question}
 Are there infinitely many $\sigma$-unreal graphs with maximum degree $3$? No connected $3$-regular graph with $10$ to $16$ vertices is
-$\sigma$-unreal \cite[Table 2]{BRW}.
+$\sigma$-unreal \cite[Table 2]{BRW}. By a proof in \cite{Sniper} bipartite graphs of maximum degree $3$ satisfy \eqref{eq:lc} for all $k$.
 \end{question}
 
 \begin{question}
-Is there a bipartite graph that satisfies \eqref{eq:fail} for some $k\ge4$?
+Is there a bipartite graph that satisfies \eqref{eq:fail} for some $k\ge4$? (If the maximum degree is at most $4$, then a proof in \cite{Sniper} excludes all
+$k\ge6$.)
 \end{question}
 
 We looked at random bipartite graphs in which each class has vertices of two consecutive degrees. The average degree of each class took the values from $0.6k$ to
@@ -562,6 +579,10 @@ S. Schubr, Simplicial Stirling numbers need not be log-concave, preprint, versio
 \bibitem{Seymour}
 P. Seymour, Two chromatic polynomial conjectures, \emph{J. Combin. Theory Ser. B} \textbf{70} (1997), 184-196.
 \href{https://doi.org/10.1006/jctb.1997.1749}{doi:10.1006/jctb.1997.1749}.
+
+\bibitem{Sniper}
+FlareZ123, \emph{sniper}, repository on GitHub, folder \texttt{problems/sigma-log-concavity}, files of 12 December 2026 and later.
+\url{https://github.com/FlareZ123/sniper/tree/main/problems/sigma-log-concavity}.
 
 \bibitem{ST}
 R. Shrock and S.-H. Tsai, Ground state entropy of Potts antiferromagnets and the approach to the two-dimensional thermodynamic limit,

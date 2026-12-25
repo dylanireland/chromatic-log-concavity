@@ -35,6 +35,15 @@ k = 1 and k = 2 it always holds.
 The example for k = 3 is not written down. The paper proves that it exists: the average of P(3) over a large
 class of such graphs is so small that at least one graph of the class must break the inequality.
 
+## Found before this paper
+
+Part of this was public twelve days earlier, and the first version of the paper did not know it. The repository
+[FlareZ123/sniper](https://github.com/FlareZ123/sniper/tree/main/problems/sigma-log-concavity) contains, since
+12 December 2026, a proof by the same method that the inequality can fail at k = 3 for bipartite graphs with at
+most 4 lines per dot, a graph with 68 dots that needs three colors and fails at k = 4, and failures at every
+larger k for graphs that need more and more colors. New in this paper are the graphs that can be drawn without
+crossings (k = 4), graphs that need only three colors for every k from 5 on, and the smaller number 880 for k = 3.
+
 ## The example with 63 dots
 
 Draw seven rings around each other, with nine dots on each ring. Join each dot to its two neighbors on the ring
@@ -58,7 +67,8 @@ These numbers are the coefficients of the sigma-polynomial of the graph. F. Bren
 D. G. Wagner studied the graphs for which this polynomial has a zero that is not a real number [5]. They asked
 whether there are only finitely many of them for each maximum degree (Question 6.3), and only finitely many on
 each surface (Question 6.4). Both answers are no: there are infinitely many connected planar ones with maximum
-degree 6, and infinitely many bipartite ones for every maximum degree from 4 on.
+degree 6, and infinitely many bipartite ones for every maximum degree from 4 on. (The bipartite ones of maximum
+degree 4 were found first in the repository named above.)
 
 The answer to Question 6.3 could also have been derived from Seymour's theorem. Question 6.2, on the density, was
 answered by H. Zhao, R. Liu and X. Li in 2003 [6].
