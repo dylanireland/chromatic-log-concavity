@@ -84,8 +84,7 @@ computes the average for k = 3 as an exact fraction, and it checks five examples
 
     python3 second_check.py
 
-This repeats the main numbers with other methods and separately written code, also in about half a minute. Both
-programs run on GitHub after every change.
+This repeats the main numbers with other methods and separately written code, also in about half a minute.
 
 The programs check the computations, not the proofs. The proofs are in the paper.
 
