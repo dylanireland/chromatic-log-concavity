@@ -41,8 +41,9 @@ Part of this was public twelve days earlier, and the first version of the paper 
 [FlareZ123/sniper](https://github.com/FlareZ123/sniper/tree/main/problems/sigma-log-concavity) contains, since
 12 December 2026, a proof by the same method that the inequality can fail at k = 3 for bipartite graphs with at
 most 4 lines per dot, a graph with 68 dots that needs three colors and fails at k = 4, and failures at every
-larger k for graphs that need more and more colors. New in this paper are the graphs that can be drawn without
-crossings (k = 4), graphs that need only three colors for every k from 5 on, and the smaller number 880 for k = 3.
+larger k for graphs that need more and more colors. It also has Seymour's construction with groups of two different
+sizes for k = 5. New in this paper are the graphs that can be drawn without crossings (k = 4), graphs that need only
+three colors for every k from 7 on, and the smaller number 880 for k = 3.
 
 ## The example with 63 dots
 
